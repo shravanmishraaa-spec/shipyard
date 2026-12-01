@@ -6,6 +6,7 @@ export interface Product {
   price: number;
   category: "Sneakers" | "Audio" | "Wearables" | "Gadgets";
   emoji: string;
+  image: string; // e.g. "/products/wave-runner.jpg"
   accent: string;
   description: string;
   specs: string[];
@@ -14,6 +15,7 @@ export interface Product {
 export const products: Product[] = [
   {
     id: "wave-runner",
+    image: "/products/wave-runner.jpg",
     name: "Wave Runner",
     tagline: "Everyday running sneakers built for long miles.",
     price: 129,
@@ -26,6 +28,7 @@ export const products: Product[] = [
   },
   {
     id: "pulse-buds",
+    image: "/products/pulse-buds.jpg",
     name: "Pulse Buds",
     tagline: "Wireless earbuds with deep, clean bass.",
     price: 89,
@@ -38,6 +41,7 @@ export const products: Product[] = [
   },
   {
     id: "nova-watch",
+    image: "/products/nova-watch.jpg",
     name: "Nova Watch",
     tagline: "Smart tracking for everyday performance.",
     price: 199,
@@ -49,6 +53,7 @@ export const products: Product[] = [
   },
   {
     id: "pixel-dock",
+    image: "/products/pixel-dock.jpg",
     name: "Pixel Dock",
     tagline: "Keep your workspace connected.",
     price: 59,
@@ -60,6 +65,7 @@ export const products: Product[] = [
   },
   {
     id: "cloud-step",
+    image:"/products/cloud-step.jpg",
     name: "Cloud Step",
     tagline: "Comfort designed for every journey.",
     price: 149,
@@ -71,6 +77,7 @@ export const products: Product[] = [
   },
   {
     id: "echo-mini",
+    image:"/products/echo-mini.jpg",
     name: "Echo Mini",
     tagline: "Big sound in a small package.",
     price: 79,
@@ -84,4 +91,28 @@ export const products: Product[] = [
 
 export function getProduct(id: string): Product | undefined {
   return products.find((p) => p.id === id);
+}
+export interface Review {
+  author: string;
+  rating: number;
+  text: string;
+}
+
+// Sample reviews, generated from the product id.
+export function getReviews(id: string): Review[] {
+  const seed = [...id].reduce((n, c) => n + c.charCodeAt(0), 0);
+  const authors = ["Aarav", "Meera", "Jordan", "Sam", "Priya", "Lee", "Noor", "Kai"];
+  const texts = [
+    "Exactly what I hoped for. Great build quality.",
+    "Better than the photos. Would buy again.",
+    "Solid value for the price, arrived fast.",
+    "Used it daily for a month and no complaints.",
+    "Good, though I wish it came in more colors.",
+    "A gift for a friend and they loved it.",
+  ];
+  return Array.from({ length: 6 }, (_, i) => ({
+    author: authors[(seed + i * 3) % authors.length],
+    rating: 3 + ((seed + i) % 3),
+    text: texts[(seed + i * 5) % texts.length],
+  }));
 }
